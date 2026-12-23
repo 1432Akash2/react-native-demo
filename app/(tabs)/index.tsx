@@ -16,10 +16,7 @@ export default function HomeScreen() {
         {count}
       </Text>
 
-      <Button
-        title="Add Patient"
-        onPress={() => setCount(count + 1)}
-      />
+    
 
       <Button
         title="Remove Patient"
