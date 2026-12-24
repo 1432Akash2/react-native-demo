@@ -1,35 +1,45 @@
 
-import { View, Text, Button, StyleSheet } from 'react-native';
+import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
 import { useState } from 'react';
 
 export default function HomeScreen() {
 
-  const [count, setCount] = useState(10);
+  const [name, setName] = useState('');
+  const [naame, setNaame] = useState('');
 
-  const increaseCount = () => {
-    setCount(count + 1);
+  const handleSubmit = () => {
+    console.log('User Name:', name+" "+naame);
   };
-
-  const decreaseCount = () => {
-    setCount(count - 1);
-  };
-
-  const reset=()=>{
-    setCount(10);
+  const Clear = () => {
+    setName("")
   };
 
   return (
     <View style={styles.container}>
 
-      <Text style={styles.title}>Counter App</Text>
+      <Text style={styles.title}>User Profile</Text>
 
-      <Text style={styles.count}>{count}</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter your name"
+        value={name}
+        onChangeText={setName}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder='enter your nickname'
+        value={name}
+        onChangeText={setName}
+/>
+      <Button title="clear" onPress={Clear}></Button>
+      <Text style={styles.welcome}>
+        Welcome, {name || 'Guest'}!
+      </Text>
 
-      <Button title="Increase +" onPress={increaseCount} />
-
-      <Button title="Decrease -" onPress={decreaseCount} disabled={count===0}/>
-
-      <Button title="reset" onPress={reset}/>
+      <Button
+        title="Submit"
+        onPress={handleSubmit}
+      />
 
     </View>
   );
@@ -39,15 +49,20 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    padding: 20,
     gap: 20,
   },
   title: {
     fontSize: 25,
     fontWeight: 'bold',
   },
-  count: {
-    fontSize: 40,
-    fontWeight: 'bold',
+  input: {
+    borderWidth: 1,
+    borderColor: 'gray',
+    padding: 12,
+    borderRadius: 8,
+  },
+  welcome: {
+    fontSize: 20,
   },
 });
