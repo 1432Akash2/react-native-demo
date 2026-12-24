@@ -1,35 +1,35 @@
+
 import { View, Text, Button, StyleSheet } from 'react-native';
 import { useState } from 'react';
 
 export default function HomeScreen() {
 
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(10);
+
+  const increaseCount = () => {
+    setCount(count + 1);
+  };
+
+  const decreaseCount = () => {
+    setCount(count - 1);
+  };
+
+  const reset=()=>{
+    setCount(10);
+  };
 
   return (
     <View style={styles.container}>
 
-      <Text style={styles.title}>
-        Patient Count
-      </Text>
+      <Text style={styles.title}>Counter App</Text>
 
-      <Text style={styles.count}>
-        {count}
-      </Text>
+      <Text style={styles.count}>{count}</Text>
 
-      <Button
-        title="Add Patient"
-        onPress={() => setCount(count + 1)}
-      />
+      <Button title="Increase +" onPress={increaseCount} />
 
-      <Button
-        title="Remove Patient"
-        onPress={() => setCount(count - 1)}
-      />
+      <Button title="Decrease -" onPress={decreaseCount} disabled={count===0}/>
 
-      <Button
-        title="Reset"
-        onPress={() => setCount(0)}
-      />
+      <Button title="reset" onPress={reset}/>
 
     </View>
   );
@@ -40,14 +40,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 15,
+    gap: 20,
   },
-
   title: {
     fontSize: 25,
     fontWeight: 'bold',
   },
-
   count: {
     fontSize: 40,
     fontWeight: 'bold',
