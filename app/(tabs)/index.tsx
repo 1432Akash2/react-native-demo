@@ -1,73 +1,91 @@
 
-import React, { useState } from 'react';
+import React from 'react';
 
 import {
   View,
   Text,
-  TextInput,
-  Button,
+  FlatList,
   StyleSheet,
-  Alert,
-  ScrollView,
 } from 'react-native';
 
 export default function HomeScreen() {
 
-  // State variables
-  const [patientName, setPatientName] = useState('');
-  const [age, setAge] = useState('');
-  const [mobile, setMobile] = useState('');
-  const [password, setPassword] = useState('');
-  const [message, setMessage] = useState('');
-
-  // Register button function
-  const handleRegister = () => {
-  if (
-    patientName.trim() === '' ||
-    age.trim() === '' ||
-    mobile.trim() === '' ||
-    password.trim() === ''
-  ) {
-    setMessage('Please fill all fields');
-    return;
-  }
-
-  if (mobile.length !== 10) {
-    setMessage('Enter valid 10-digit mobile number');
-    return;
-  }
-
-  setMessage(`Registration Successful! Welcome ${patientName}`);
-};
+  // Patient data
+  const patients = [
+    { id: '1', name: 'Akash', age: 24, mobile: '9876543210' },
+    { id: '2', name: 'Rahul', age: 30, mobile: '9876543211' },
+    { id: '3', name: 'Priya', age: 28, mobile: '9876543212' },
+    { id: '4', name: 'Ravi', age: 35, mobile: '9876543213' },
+    { id: '5', name: 'Sita', age: 40, mobile: '9876543214' },
+    { id: '6', name: 'Kiran', age: 26, mobile: '9876543215' },
+    { id: '7', name: 'Anil', age: 32, mobile: '9876543216' },
+    { id: '8', name: 'Meena', age: 29, mobile: '9876543217' },
+    { id: '9', name: 'Priya', age: 18, mobile: '9876543210' },
+    { id: '10', name: 'Rravi', age: 25, mobile: '9876543210' },
+    { id: '11', name: 'Ssita', age: 30, mobile: '9876543210' },
+    { id: '12', name: 'Kkiran', age: 16, mobile: '9876543210' },
+    { id: '13', name: 'Aanil', age: 22, mobile: '9876543210' },
+    { id: '14', name: 'Mmeena', age: 19, mobile: '9876543218' },
+  ];
 
   return (
 
-  <ScrollView contentContainerStyle={styles.container}  showsVerticalScrollIndicator={false}>
+    <View style={styles.container}>
 
-    <Text style={styles.title}>Patient Registration</Text>
+      <FlatList
 
-    <Text style={styles.label}>Our Patients</Text>
+        // Patient data
+        data={patients}
 
-    <ScrollView   showsVerticalScrollIndicator={false}>
+        // Unique ID for each patient
+        keyExtractor={(item) => item.id}
 
-      <View style={styles.card}>
-        <Text>Akash</Text>
-        <Text>Age: 24</Text>
-      </View>
+        // Heading
+        ListHeaderComponent={
+          <Text style={styles.title}>
+            Patient Management
+          </Text>
+        }
 
-      <View style={styles.card}>
-        <Text>Rahul</Text>
-        <Text>Age: 30</Text>
-      </View>
+        // Message when no patients are available
+        ListEmptyComponent={
+          <Text style={styles.emptyText}>
+            No patients found!
+          </Text>
+        }
 
-      <View style={styles.card}>
-        <Text>Priya</Text>
-        <Text>Age: 28</Text>
-      </View>
+        // Display two cards in each row
+        numColumns={2}
 
-    </ScrollView>
+        // Space between columns
+        columnWrapperStyle={styles.row}
 
-  </ScrollView>
+        // Display each patient
+        renderItem={({ item }) => (
+
+          <View style={styles.card}>
+
+            <Text style={styles.patientName}>
+              {item.name}
+            </Text>
+
+            <Text style={styles.details}>
+              Age: {item.age}
+            </Text>
+
+            <Text style={styles.details}>
+              Mobile: {item.mobile}
+            </Text>
+
+          </View>
+
+        )}
+
+        showsVerticalScrollIndicator={false}
+
+      />
+
+    </View>
 
   );
 }
@@ -76,42 +94,48 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
 
   container: {
-    flexGrow: 1,
+    flex: 1,
     padding: 20,
-    justifyContent: 'flex-start',
     backgroundColor: '#ffffff',
-   
   },
-  card: {
-  width: 150,
-  height: 100,
-  backgroundColor: '#e6f2ff',
-  padding: 15,
-  marginRight: 10,
-  borderRadius: 10,
-  justifyContent: 'center',
-  alignItems: 'center',
-},
+
   title: {
     fontSize: 25,
     fontWeight: 'bold',
     textAlign: 'center',
-    marginBottom: 30,
+    marginBottom: 25,
   },
 
-  label: {
-    fontSize: 16,
-    fontWeight: '600',
+  row: {
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+
+  card: {
+    flex: 1,
+    backgroundColor: '#e6f2ff',
+    padding: 15,
+    borderRadius: 10,
+    minHeight: 120,
+    justifyContent: 'center',
+    marginHorizontal: 5,
+  },
+
+  patientName: {
+    fontSize: 18,
+    fontWeight: 'bold',
     marginBottom: 8,
   },
 
-  input: {
-    borderWidth: 1,
-    borderColor: '#999',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 20,
+  details: {
+    fontSize: 14,
+    marginBottom: 5,
+  },
+
+  emptyText: {
+    textAlign: 'center',
     fontSize: 16,
+    marginTop: 30,
   },
 
 });
