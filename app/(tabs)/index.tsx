@@ -41,66 +41,34 @@ export default function HomeScreen() {
 };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
 
-      <Text style={styles.title}>
-        Patient Registration
-      </Text>
+  <ScrollView contentContainerStyle={styles.container}  showsVerticalScrollIndicator={false}>
 
-      {/* Patient Name */}
-      <Text style={styles.label}>Patient Name</Text>
+    <Text style={styles.title}>Patient Registration</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Enter patient name"
-        value={patientName}
-        onChangeText={setPatientName}
-      />
+    <Text style={styles.label}>Our Patients</Text>
 
-      {/* Age */}
-      <Text style={styles.label}>Age</Text>
+    <ScrollView   showsVerticalScrollIndicator={false}>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Enter age"
-        keyboardType="numeric"
-        value={age}
-        onChangeText={setAge}
-      />
+      <View style={styles.card}>
+        <Text>Akash</Text>
+        <Text>Age: 24</Text>
+      </View>
 
-      {/* Mobile Number */}
-      <Text style={styles.label}>Mobile Number</Text>
+      <View style={styles.card}>
+        <Text>Rahul</Text>
+        <Text>Age: 30</Text>
+      </View>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Enter mobile number"
-        // keyboardType="phone-pad"
-        maxLength={10}
-        value={mobile}
-        onChangeText={setMobile}
-      />
-
-      {/* Password */}
-      <Text style={styles.label}>Password</Text>
-
-      <TextInput
-        style={styles.input}
-        placeholder="Enter password"
-        secureTextEntry={true}
-        value={password}
-        onChangeText={setPassword}
-      />
-
-      {/* Register Button */}
-      <Button
-        title="Register"
-        onPress={handleRegister}
-      />
-      <Text style={{ color: 'green', marginTop: 15 }}>
-       {message}
-        </Text>
+      <View style={styles.card}>
+        <Text>Priya</Text>
+        <Text>Age: 28</Text>
+      </View>
 
     </ScrollView>
+
+  </ScrollView>
+
   );
 }
 
@@ -110,10 +78,20 @@ const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: 20,
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     backgroundColor: '#ffffff',
+   
   },
-
+  card: {
+  width: 150,
+  height: 100,
+  backgroundColor: '#e6f2ff',
+  padding: 15,
+  marginRight: 10,
+  borderRadius: 10,
+  justifyContent: 'center',
+  alignItems: 'center',
+},
   title: {
     fontSize: 25,
     fontWeight: 'bold',
